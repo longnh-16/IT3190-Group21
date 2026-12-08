@@ -1,6 +1,6 @@
-# 🎓 Hệ thống Cảnh báo sớm Nguy cơ Thôi học & Kết quả Học tập Sinh viên (IT3190 - Group 21)
+# Hệ thống Cảnh báo sớm Nguy cơ Thôi học & Kết quả Học tập Sinh viên (IT3190 - Group 21)
 
-## 📌 Tổng quan Dự án (Project Overview)
+## Tổng quan Dự án (Project Overview)
 Dự án xây dựng một hệ thống Học máy có giám sát (Supervised Learning) nhằm **dự báo sớm nguy cơ thôi học và phân loại kết quả học tập của sinh viên** dựa trên bộ dữ liệu chuẩn **Predict Students' Dropout and Academic Success** (UCI Machine Learning Repository #697 — **4.424 mẫu**, **36 đặc trưng gốc**, **3 lớp nhãn**):
 
 - **`0 — Dropout` (~32.1%):** Nguy cơ thôi học.
@@ -11,7 +11,7 @@ Dự án xây dựng một hệ thống Học máy có giám sát (Supervised Le
 
 ---
 
-## 🗂️ Cấu trúc Thư mục (Project Structure)
+## Cấu trúc Thư mục (Project Structure)
 
 ```text
 IT3190-Group21/
@@ -36,7 +36,7 @@ IT3190-Group21/
 
 ---
 
-## ⚙️ Kiến trúc Kỹ thuật (Technical Architecture)
+## Kiến trúc Kỹ thuật (Technical Architecture)
 
 ### 1. Dữ liệu & Kỹ thuật Đặc trưng (14 biến gốc + 3 biến dẫn xuất = 17 đặc trưng)
 - **Hồ sơ & Tài chính (6 biến):** `Age at enrollment`, `Gender`, `Scholarship holder`, `Tuition fees up to date`, `Debtor`, `Admission grade`.
@@ -67,7 +67,7 @@ IT3190-Group21/
 
 ---
 
-## 📊 Kết quả Thực nghiệm (Tập Test — 885 mẫu, Stratified 20%)
+## Kết quả Thực nghiệm (Tập Test — 885 mẫu, Stratified 20%)
 
 | Mô hình | F1-Macro | Recall (Dropout) | Recall (Enrolled) | Recall (Graduate) | Accuracy |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -82,7 +82,7 @@ IT3190-Group21/
 
 ---
 
-## 🚀 Hướng dẫn Cài đặt & Chạy Dự án
+## Hướng dẫn Cài đặt & Chạy Dự án
 
 ### 1. Cài đặt môi trường
 ```bash
