@@ -1,0 +1,326 @@
+{
+  "dataset": {
+    "total_samples": 4424,
+    "train_samples": 3539,
+    "test_samples": 885,
+    "n_features": 17,
+    "feature_names": [
+      "Age at enrollment",
+      "Gender",
+      "Scholarship holder",
+      "Tuition fees up to date",
+      "Debtor",
+      "Admission grade",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (evaluations)",
+      "pass_rate_sem1",
+      "pass_rate_sem2",
+      "grade_trend"
+    ],
+    "class_names": [
+      "Dropout",
+      "Enrolled",
+      "Graduate"
+    ]
+  },
+  "best_params": {
+    "RandomForest": {
+      "max_depth": 10,
+      "min_samples_split": 10,
+      "n_estimators": 200
+    },
+    "XGBoost": {
+      "colsample_bytree": 0.8,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "n_estimators": 150,
+      "subsample": 0.8
+    },
+    "SVC": {
+      "C": 5.0,
+      "gamma": "auto",
+      "kernel": "rbf"
+    },
+    "Meta_LogisticRegression": {
+      "C": 1.0
+    }
+  },
+  "base_models": {
+    "RandomForest": {
+      "cv_f1_macro": 0.7069194121266271,
+      "oof": {
+        "accuracy": 0.7485165300932467,
+        "f1_macro": 0.7070002831186087,
+        "recall_dropout": 0.7176781002638523,
+        "recall_enrolled": 0.6015748031496063,
+        "recall_graduate": 0.821165817770232,
+        "f1_per_class": {
+          "Dropout": 0.7797419971333015,
+          "Enrolled": 0.506631299734748,
+          "Graduate": 0.8346275524877769
+        },
+        "confusion_matrix": [
+          [
+            816,
+            216,
+            105
+          ],
+          [
+            99,
+            382,
+            154
+          ],
+          [
+            41,
+            275,
+            1451
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7389830508474576,
+        "f1_macro": 0.7017848512318786,
+        "recall_dropout": 0.7007042253521126,
+        "recall_enrolled": 0.6352201257861635,
+        "recall_graduate": 0.8009049773755657,
+        "f1_per_class": {
+          "Dropout": 0.766859344894027,
+          "Enrolled": 0.5113924050632911,
+          "Graduate": 0.8271028037383178
+        },
+        "confusion_matrix": [
+          [
+            199,
+            58,
+            27
+          ],
+          [
+            25,
+            101,
+            33
+          ],
+          [
+            11,
+            77,
+            354
+          ]
+        ]
+      }
+    },
+    "XGBoost": {
+      "cv_f1_macro": 0.7173361990325879,
+      "oof": {
+        "accuracy": 0.747386267307149,
+        "f1_macro": 0.7069511890869459,
+        "recall_dropout": 0.7167985927880387,
+        "recall_enrolled": 0.6110236220472441,
+        "recall_graduate": 0.8160724391624222,
+        "f1_per_class": {
+          "Dropout": 0.7765602667937113,
+          "Enrolled": 0.5105263157894737,
+          "Graduate": 0.8337669846776525
+        },
+        "confusion_matrix": [
+          [
+            815,
+            216,
+            106
+          ],
+          [
+            103,
+            388,
+            144
+          ],
+          [
+            44,
+            281,
+            1442
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7220338983050848,
+        "f1_macro": 0.6865070910455703,
+        "recall_dropout": 0.6936619718309859,
+        "recall_enrolled": 0.6289308176100629,
+        "recall_graduate": 0.7737556561085973,
+        "f1_per_class": {
+          "Dropout": 0.7562380038387716,
+          "Enrolled": 0.4889975550122249,
+          "Graduate": 0.8142857142857143
+        },
+        "confusion_matrix": [
+          [
+            197,
+            62,
+            25
+          ],
+          [
+            28,
+            100,
+            31
+          ],
+          [
+            12,
+            88,
+            342
+          ]
+        ]
+      }
+    },
+    "SVC": {
+      "cv_f1_macro": 0.701327997308948,
+      "oof": {
+        "accuracy": 0.7569935009889799,
+        "f1_macro": 0.6826292717070966,
+        "recall_dropout": 0.7405452946350044,
+        "recall_enrolled": 0.384251968503937,
+        "recall_graduate": 0.9015280135823429,
+        "f1_per_class": {
+          "Dropout": 0.7664997724169322,
+          "Enrolled": 0.4322409211691763,
+          "Graduate": 0.8491471215351812
+        },
+        "confusion_matrix": [
+          [
+            842,
+            144,
+            151
+          ],
+          [
+            150,
+            244,
+            241
+          ],
+          [
+            68,
+            106,
+            1593
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7491525423728813,
+        "f1_macro": 0.6881751696024404,
+        "recall_dropout": 0.7183098591549296,
+        "recall_enrolled": 0.4591194968553459,
+        "recall_graduate": 0.8733031674208145,
+        "f1_per_class": {
+          "Dropout": 0.7486238532110092,
+          "Enrolled": 0.474025974025974,
+          "Graduate": 0.8418756815703381
+        },
+        "confusion_matrix": [
+          [
+            204,
+            40,
+            40
+          ],
+          [
+            37,
+            73,
+            49
+          ],
+          [
+            20,
+            36,
+            386
+          ]
+        ]
+      }
+    }
+  },
+  "stacking": {
+    "cv_f1_macro": -0.6338366177491105,
+    "oof": {
+      "accuracy": 0.7425826504662334,
+      "f1_macro": 0.7051730641923646,
+      "recall_dropout": 0.7132805628847845,
+      "recall_enrolled": 0.631496062992126,
+      "recall_graduate": 0.801358234295416,
+      "f1_per_class": {
+        "Dropout": 0.7771921418303785,
+        "Enrolled": 0.5095298602287166,
+        "Graduate": 0.8287971905179983
+      },
+      "confusion_matrix": [
+        [
+          811,
+          231,
+          95
+        ],
+        [
+          95,
+          401,
+          139
+        ],
+        [
+          44,
+          307,
+          1416
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.7288135593220338,
+      "f1_macro": 0.6960712666836232,
+      "recall_dropout": 0.6936619718309859,
+      "recall_enrolled": 0.6666666666666666,
+      "recall_graduate": 0.7737556561085973,
+      "f1_per_class": {
+        "Dropout": 0.7576923076923077,
+        "Enrolled": 0.513317191283293,
+        "Graduate": 0.8172043010752689
+      },
+      "confusion_matrix": [
+        [
+          197,
+          61,
+          26
+        ],
+        [
+          26,
+          106,
+          27
+        ],
+        [
+          13,
+          87,
+          342
+        ]
+      ]
+    }
+  },
+  "meta_coef": {
+    "Dropout": {
+      "RandomForest_prob_0": 1.7613948564243438,
+      "RandomForest_prob_1": 0.10367523662005076,
+      "XGBoost_prob_0": 1.4964694701196242,
+      "XGBoost_prob_1": -0.22488046566395375,
+      "SVC_prob_0": 0.9805906755839968,
+      "SVC_prob_1": 0.5856421301940846
+    },
+    "Enrolled": {
+      "RandomForest_prob_0": 0.21490432869611045,
+      "RandomForest_prob_1": 0.9238981340382101,
+      "XGBoost_prob_0": 0.34529228515261284,
+      "XGBoost_prob_1": 1.317199707669453,
+      "SVC_prob_0": -0.04889456257486148,
+      "SVC_prob_1": 0.31434347893953385
+    },
+    "Graduate": {
+      "RandomForest_prob_0": -1.9762991851204454,
+      "RandomForest_prob_1": -1.0275733706582573,
+      "XGBoost_prob_0": -1.8417617552722367,
+      "XGBoost_prob_1": -1.0923192420055017,
+      "SVC_prob_0": -0.9316961130091439,
+      "SVC_prob_1": -0.8999856091336222
+    }
+  }
+}
