@@ -101,7 +101,7 @@ streamlit run app.py
 
 ---
 
-## 🛠️ Công nghệ sử dụng (Tech Stack)
+## Công nghệ sử dụng (Tech Stack)
 - **Ngôn ngữ:** Python 3.11+
 - **Machine Learning:** Scikit-learn, XGBoost, Statsmodels
 - **Xử lý & Trực quan hóa dữ liệu:** Pandas, NumPy, Matplotlib, Seaborn, Plotly
