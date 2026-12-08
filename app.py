@@ -802,3 +802,173 @@ with col_output:
         )
 
 # ==========================================
+# 9. TRUNG TÂM DỮ LIỆU, LỊCH SỬ & BÁO CÁO CỐ VẤN HỌC TẬP
+# ==========================================
+st.markdown("<br>", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+        <div style="width:4px; height:22px; background:linear-gradient(180deg,#7c3aed,#1d4ed8); border-radius:2px;"></div>
+        <span style="font-size:1rem; font-weight:700; color:#0f172a;">
+            Quản lý Lịch sử Dự báo & Báo cáo Cố vấn học tập
+        </span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+all_logs = load_prediction_logs()
+
+tab_history, tab_analytics, tab_export = st.tabs(
+    ["📋 Lịch sử dự báo", "📈 Xu hướng & Diễn giải Mô hình", "📤 Xuất báo cáo (CSV / JSON)"]
+)
+
+with tab_history:
+    if len(all_logs) > 0:
+        logs_df = pd.DataFrame(all_logs)
+        logs_df["time_str"] = pd.to_datetime(logs_df["timestamp"]).dt.strftime("%d/%m/%Y %H:%M")
+
+        unique_students = logs_df["student_name"].dropna().unique().tolist()
+        selected_student = st.selectbox("Lọc theo sinh viên", ["Tất cả"] + unique_students)
+        view_df = logs_df if selected_student == "Tất cả" else logs_df[logs_df["student_name"] == selected_student]
+
+        display_cols = [
+            c
+            for c in [
+                "time_str",
+                "student_id",
+                "student_name",
+                "risk_tier",
+                "dropout_risk_pct",
+                "pass_rate_sem1",
+                "pass_rate_sem2",
+                "grade_trend",
+                "Tuition fees up to date",
+            ]
+            if c in view_df.columns
+        ]
+
+        st.dataframe(
+            view_df[display_cols].iloc[::-1],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "time_str": st.column_config.TextColumn("Thời gian"),
+                "student_id": st.column_config.TextColumn("MSSV"),
+                "student_name": st.column_config.TextColumn("Sinh viên"),
+                "risk_tier": st.column_config.TextColumn("Mức cảnh báo"),
+                "dropout_risk_pct": st.column_config.ProgressColumn(
+                    "Nguy cơ thôi học (%)", min_value=0, max_value=100, format="%.1f%%"
+                ),
+                "pass_rate_sem1": st.column_config.NumberColumn("Qua môn K1", format="%.2f"),
+                "pass_rate_sem2": st.column_config.NumberColumn("Qua môn K2", format="%.2f"),
+                "grade_trend": st.column_config.NumberColumn("Xu hướng điểm", format="%+.2f"),
+                "Tuition fees up to date": st.column_config.NumberColumn("Học phí đúng hạn"),
+            },
+        )
+
+        csv_bytes = view_df.drop(columns=["time_str"], errors="ignore").to_csv(index=False).encode("utf-8-sig")
+        st.download_button(
+            label="⬇️ Tải danh sách lọc (CSV)",
+            data=csv_bytes,
+            file_name="student_dropout_history.csv",
+            mime="text/csv",
+            type="primary",
+        )
+    else:
+        st.info("Chưa có lịch sử dự báo nào. Hãy thực hiện phân tích ở phía trên để ghi nhận vào `prediction_logs.json`.")
+
+with tab_analytics:
+    col_a1, col_a2 = st.columns([1.2, 1], gap="large")
+
+    with col_a1:
+        st.markdown("**Biểu đồ xu hướng rủi ro của từng sinh viên**")
+        if len(all_logs) > 0:
+            logs_raw_df = pd.DataFrame(all_logs)
+            stu_choice = st.selectbox(
+                "Chọn sinh viên để theo dõi",
+                logs_raw_df["student_name"].dropna().unique().tolist(),
+                key="trend_student_select",
+            )
+            stu_logs = logs_raw_df[logs_raw_df["student_name"] == stu_choice]
+            fig_trend = draw_student_trend_chart(stu_logs)
+            if fig_trend is not None:
+                st.pyplot(fig_trend)
+
+            s1, s2, s3 = st.columns(3)
+            s1.metric("Nguy cơ gần nhất", f"{stu_logs.iloc[-1]['dropout_risk_pct']:.1f}%")
+            s2.metric("Nguy cơ cao nhất", f"{stu_logs['dropout_risk_pct'].max():.1f}%")
+            s3.metric("Số lần đánh giá", len(stu_logs))
+
+            if len(stu_logs) >= 3:
+                last3 = stu_logs.tail(3)["dropout_risk_pct"].values
+                if last3[0] < last3[1] < last3[2]:
+                    st.error("⚠️ CẢNH BÁO: Nguy cơ thôi học tăng liên tiếp qua 3 lần đánh giá gần nhất!")
+        else:
+            st.info("Chưa có log lịch sử để vẽ xu hướng.")
+
+    with col_a2:
+        st.markdown("**Trọng số Meta-Model (`meta_model.coef_`) & Hiệu năng Test**")
+        meta_coef = metrics_summary.get("meta_coef")
+        if meta_coef:
+            coef_df = pd.DataFrame(meta_coef).T
+            st.dataframe(coef_df.round(3), use_container_width=True)
+            st.caption("Trọng số càng lớn (dương) cho thấy xác suất của Base Model đó đóng góp càng mạnh vào lớp tương ứng.")
+
+        base_m = metrics_summary.get("base_models", {})
+        if base_m and stack_test_metrics:
+            comp_rows = []
+            for m_name, m_data in base_m.items():
+                t = m_data["test"]
+                comp_rows.append(
+                    {
+                        "Mô hình": m_name,
+                        "F1-Macro": round(t["f1_macro"], 4),
+                        "Recall Dropout": round(t["recall_dropout"], 4),
+                        "Accuracy": round(t["accuracy"], 4),
+                    }
+                )
+            comp_rows.append(
+                {
+                    "Mô hình": "Stacking Ensemble",
+                    "F1-Macro": round(stack_test_metrics["f1_macro"], 4),
+                    "Recall Dropout": round(stack_test_metrics["recall_dropout"], 4),
+                    "Accuracy": round(stack_test_metrics["accuracy"], 4),
+                }
+            )
+            st.dataframe(pd.DataFrame(comp_rows), use_container_width=True, hide_index=True)
+
+with tab_export:
+    st.markdown("**Xuất Báo cáo Toàn bộ cho Cố vấn học tập**")
+    if len(all_logs) > 0:
+        exp_df = pd.DataFrame(all_logs)
+        high_risk_cnt = int((exp_df["dropout_risk_pct"] >= 60.0).sum())
+
+        e1, e2, e3, e4 = st.columns(4)
+        e1.metric("Tổng lượt dự báo", len(exp_df))
+        e2.metric("Số sinh viên", exp_df["student_name"].nunique())
+        e3.metric("Nguy cơ cao (≥60%)", high_risk_cnt)
+        e4.metric("Nguy cơ TB toàn hệ thống", f"{exp_df['dropout_risk_pct'].mean():.1f}%")
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        dl1, dl2 = st.columns(2)
+        with dl1:
+            st.download_button(
+                label="⬇️ Xuất toàn bộ CSV",
+                data=exp_df.to_csv(index=False).encode("utf-8-sig"),
+                file_name="all_student_predictions.csv",
+                mime="text/csv",
+                type="primary",
+                use_container_width=True,
+            )
+        with dl2:
+            st.download_button(
+                label="⬇️ Xuất toàn bộ JSON (prediction_logs.json)",
+                data=json.dumps(all_logs, ensure_ascii=False, indent=2).encode("utf-8"),
+                file_name="prediction_logs.json",
+                mime="application/json",
+                type="primary",
+                use_container_width=True,
+            )
+    else:
+        st.info("Chưa có dữ liệu dự báo để xuất báo cáo.")
