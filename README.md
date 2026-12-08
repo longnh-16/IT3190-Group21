@@ -66,3 +66,43 @@ IT3190-Group21/
   - `LogisticRegression(penalty='l2', solver='lbfgs', class_weight='balanced', max_iter=2000)` chạy `GridSearchCV` cho $C \in [0.001, 0.01, 0.1, 1, 10]$ trực tiếp trên ma trận $N \times 6$.
 
 ---
+
+## 📊 Kết quả Thực nghiệm (Tập Test — 885 mẫu, Stratified 20%)
+
+| Mô hình | F1-Macro | Recall (Dropout) | Recall (Enrolled) | Recall (Graduate) | Accuracy |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Random Forest** (Tầng 1) | 0.7018 | 0.7007 | 0.6101 | 0.8100 | 0.7390 |
+| **XGBoost** (Tầng 1) | 0.6865 | 0.6937 | 0.6164 | 0.7783 | 0.7220 |
+| **SVC** (Tầng 1) | 0.6882 | 0.7183 | 0.5031 | 0.8575 | 0.7492 |
+| **Stacking Ensemble (2 tầng, C=1.0)** | **0.6961** | **0.6937** | **0.6667** | **0.7738** | **0.7288** |
+
+> **Nhận xét:**
+> - Meta-Model (`LogisticRegression`, `lbfgs`, `class_weight='balanced'`, tối ưu `neg_log_loss` trên ma trận $N \times 6$) chọn $C = 1.0$, giúp **hiệu chỉnh xác suất $P(\text{Dropout})$ chính xác trên toàn dải `4%–95%`** để hiển thị trực tiếp lên biểu đồ Gauge (`< 30%`, `30%–60%`, `≥ 60%`) mà không cần ép khoảng thủ công.
+> - Đạt **Recall lớp thiểu số `Enrolled` cao nhất (`66.67%`)** cùng **Precision `Dropout` đạt `83.47%`** và **Precision `Graduate` đạt `86.58%`**.
+
+---
+
+## 🚀 Hướng dẫn Cài đặt & Chạy Dự án
+
+### 1. Cài đặt môi trường
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Huấn luyện lại toàn bộ Pipeline (tùy chọn)
+```bash
+python train_pipeline.py
+```
+
+### 3. Khởi chạy Ứng dụng Streamlit Dashboard
+```bash
+streamlit run app.py
+```
+
+---
+
+## 🛠️ Công nghệ sử dụng (Tech Stack)
+- **Ngôn ngữ:** Python 3.11+
+- **Machine Learning:** Scikit-learn, XGBoost, Statsmodels
+- **Xử lý & Trực quan hóa dữ liệu:** Pandas, NumPy, Matplotlib, Seaborn, Plotly
+- **Triển khai Demo:** Streamlit, Joblib
