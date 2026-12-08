@@ -1,0 +1,11 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Runtime logs
+prediction_logs.json
+.DS_Store
+Thumbs.db
