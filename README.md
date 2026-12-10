@@ -31,7 +31,8 @@ IT3190-Group21/
 ├── preprocessor.pkl                                    # Bộ tiền xử lý ColumnTransformer (RobustScaler + passthrough)
 ├── model_stacking.pkl                                  # Gói mô hình Stacking 2 tầng đã huấn luyện
 ├── requirements.txt                                    # Danh sách thư viện Python
-└── README.md
+├── README.md                                           # Tài liệu tổng quan dự án
+└── readme.txt                                          # Hướng dẫn chi tiết cài đặt & chạy chương trình
 ```
 
 ---
@@ -71,9 +72,9 @@ IT3190-Group21/
 
 | Mô hình | F1-Macro | Recall (Dropout) | Recall (Enrolled) | Recall (Graduate) | Accuracy |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Random Forest** (Tầng 1) | 0.7018 | 0.7007 | 0.6101 | 0.8100 | 0.7390 |
-| **XGBoost** (Tầng 1) | 0.6865 | 0.6937 | 0.6164 | 0.7783 | 0.7220 |
-| **SVC** (Tầng 1) | 0.6882 | 0.7183 | 0.5031 | 0.8575 | 0.7492 |
+| **Random Forest** (Tầng 1) | 0.7018 | 0.7007 | 0.6352 | 0.8009 | 0.7390 |
+| **XGBoost** (Tầng 1) | 0.6865 | 0.6937 | 0.6289 | 0.7738 | 0.7220 |
+| **SVC** (Tầng 1) | 0.6882 | 0.7183 | 0.4591 | 0.8733 | 0.7492 |
 | **Stacking Ensemble (2 tầng, C=1.0)** | **0.6961** | **0.6937** | **0.6667** | **0.7738** | **0.7288** |
 
 > **Nhận xét:**
